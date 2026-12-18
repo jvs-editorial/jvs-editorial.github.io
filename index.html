@@ -1,289 +1,173 @@
-html
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JVS Edition – Bücher, Rätsel, Chroniken &amp; Literatur</title>
+    <title>JVS Edition – Bücher, Rätsel, Chroniken & Literatur</title>
     <style>
         :root {
-            --navy: #14243b;
-            --navy-light: #1e3557;
-            --gold: #c59b48;
-            --gold-hover: #b08736;
-            --bg-light: #f8f9fa;
-            --text-dark: #222222;
-            --text-muted: #555555;
-            --white: #ffffff;
-            --border: #e2e6ea;
+            --navy: #14243b; --navy-light: #1e3557; --gold: #c59b48;
+            --gold-hover: #b08736; --bg-light: #f8f9fa; --text-dark: #222;
+            --text-muted: #555; --white: #ffffff; --border: #e2e6ea;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background-color: var(--bg-light);
-        }
-        header {
-            background-color: var(--navy);
-            color: var(--white);
-            padding: 2rem 1rem 2.5rem;
-            text-align: center;
-            border-bottom: 4px solid var(--gold);
-        }
-        .lang-bar {
-            max-width: 1100px;
-            margin: 0 auto 1rem;
-            display: flex;
-            justify-content: flex-end;
-            gap: 0.5rem;
-            font-size: 0.85rem;
-        }
-        .lang-bar span {
-            color: var(--white);
-            padding: 0.2rem 0.5rem;
-            border-radius: 3px;
-        }
-        .lang-bar .active {
-            background-color: var(--gold);
-            color: var(--navy);
-            font-weight: bold;
-        }
+        body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; line-height: 1.6; color: var(--text-dark); background: var(--bg-light); }
+        header { background: var(--navy); color: var(--white); padding: 2rem 1rem 2.5rem; text-align: center; border-bottom: 4px solid var(--gold); }
+        .lang-bar { max-width: 1100px; margin: 0 auto 1rem; display: flex; justify-content: flex-end; gap: 0.5rem; font-size: 0.85rem; }
+        .lang-bar span { color: var(--white); padding: 0.2rem 0.5rem; border-radius: 3px; }
+        .lang-bar .active { background: var(--gold); color: var(--navy); font-weight: bold; }
         .lang-bar .coming-soon { opacity: 0.6; }
-        header h1 {
-            font-family: Georgia, 'Times New Roman', serif;
-            font-size: 2.2rem;
-            letter-spacing: 0.15em;
-            font-weight: normal;
-            margin-bottom: 0.5rem;
-        }
-        header p.subtitle {
-            color: #d0d8e2;
-            font-size: 1.05rem;
-            max-width: 650px;
-            margin: 0 auto;
-        }
-        main {
-            max-width: 1100px;
-            margin: 2.5rem auto;
-            padding: 0 1.2rem;
-        }
-        .intro-box {
-            background: var(--white);
-            padding: 1.8rem;
-            border-radius: 8px;
-            border-left: 4px solid var(--gold);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-            margin-bottom: 2.5rem;
-        }
-        .intro-box h2 {
-            font-family: Georgia, serif;
-            color: var(--navy);
-            margin-bottom: 0.6rem;
-            font-size: 1.4rem;
-        }
-        .filter-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-bottom: 2rem;
-            justify-content: center;
-        }
-        .filter-btn {
-            background: var(--white);
-            border: 1px solid var(--border);
-            color: var(--navy);
-            padding: 0.55rem 1.1rem;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.92rem;
-            font-weight: 500;
-        }
-        .filter-btn:hover, .filter-btn.active {
-            background: var(--navy);
-            color: var(--white);
-            border-color: var(--navy);
-        }
-        .book-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 2rem;
-        }
-        .book-card {
-            background: var(--white);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            border: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-        }
-        .book-cover-wrapper {
-            background-color: #eef1f5;
-            padding: 1.5rem;
-            text-align: center;
-            position: relative;
-            border-bottom: 1px solid var(--border);
-        }
-        .book-cover {
-            width: 170px;
-            height: 240px;
-            object-fit: cover;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.18);
-            border-radius: 2px;
-            background-color: var(--navy);
-            color: var(--white);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-family: Georgia, serif;
-            padding: 1rem;
-            font-size: 0.9rem;
-        }
-        .badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            padding: 0.25rem 0.65rem;
-            font-size: 0.75rem;
-            font-weight: bold;
-            border-radius: 4px;
-            text-transform: uppercase;
-        }
-        .badge-new { background-color: var(--gold); color: var(--navy); }
-        .badge-upcoming { background-color: var(--navy); color: var(--white); }
-        .book-content {
-            padding: 1.5rem;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .book-category {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--gold-hover);
-            font-weight: bold;
-            margin-bottom: 0.4rem;
-        }
-        .book-title {
-            font-family: Georgia, serif;
-            font-size: 1.25rem;
-            color: var(--navy);
-            margin-bottom: 0.7rem;
-        }
-        .book-desc {
-            font-size: 0.94rem;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-            flex-grow: 1;
-        }
-        .book-meta {
-            font-size: 0.83rem;
-            color: #666;
-            background: var(--bg-light);
-            padding: 0.6rem 0.8rem;
-            border-radius: 4px;
-            margin-bottom: 1.2rem;
-        }
+        header h1 { font-family: Georgia, serif; font-size: 2.2rem; letter-spacing: 0.15em; font-weight: normal; margin-bottom: 0.5rem; }
+        header p.subtitle { color: #d0d8e2; font-size: 1.05rem; max-width: 650px; margin: 0 auto; }
+        main { max-width: 1100px; margin: 2.5rem auto; padding: 0 1.2rem; }
+        .intro-box { background: var(--white); padding: 1.8rem; border-radius: 8px; border-left: 4px solid var(--gold); box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 2.5rem; }
+        .intro-box h2 { font-family: Georgia, serif; color: var(--navy); margin-bottom: 0.6rem; font-size: 1.4rem; }
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem; justify-content: center; }
+        .filter-btn { background: var(--white); border: 1px solid var(--border); color: var(--navy); padding: 0.55rem 1.1rem; border-radius: 20px; cursor: pointer; font-size: 0.92rem; font-weight: 500; }
+        .filter-btn:hover, .filter-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+        .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 2rem; }
+        .book-card { background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,0.06); border: 1px solid var(--border); display: flex; flex-direction: column; }
+        .book-cover-wrapper { background: #eef1f5; padding: 1.5rem; text-align: center; position: relative; border-bottom: 1px solid var(--border); }
+        .book-cover { width: 170px; height: 240px; object-fit: cover; box-shadow: 0 6px 15px rgba(0,0,0,0.18); border-radius: 2px; background: var(--navy); color: var(--white); display: inline-flex; align-items: center; justify-content: center; font-family: Georgia, serif; padding: 1rem; font-size: 0.9rem; }
+        .badge { position: absolute; top: 12px; right: 12px; padding: 0.25rem 0.65rem; font-size: 0.75rem; font-weight: bold; border-radius: 4px; text-transform: uppercase; }
+        .badge-new { background: var(--gold); color: var(--navy); }
+        .badge-upcoming { background: var(--navy); color: var(--white); }
+        .book-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .book-category { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-hover); font-weight: bold; margin-bottom: 0.4rem; }
+        .book-title { font-family: Georgia, serif; font-size: 1.25rem; color: var(--navy); margin-bottom: 0.7rem; }
+        .book-desc { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 1rem; flex-grow: 1; }
+        .book-meta { font-size: 0.83rem; color: #666; background: var(--bg-light); padding: 0.6rem 0.8rem; border-radius: 4px; margin-bottom: 1.2rem; }
         .book-actions { display: flex; flex-direction: column; gap: 0.6rem; }
-        .btn {
-            display: block;
-            text-align: center;
-            padding: 0.7rem 1rem;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.92rem;
-        }
-        .btn-amazon { background-color: var(--navy); color: var(--white); }
-        .btn-amazon:hover { background-color: var(--navy-light); }
-        .btn-sample { background-color: transparent; color: var(--navy); border: 1px solid var(--navy); }
-        .btn-sample:hover { background-color: #eef2f7; }
-        .btn-disabled { background-color: #e9ecef; color: #6c757d; cursor: default; border: 1px solid #dee2e6; }
-        .info-section {
-            margin-top: 3.5rem;
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-        }
-        .info-section h2 {
-            font-family: Georgia, serif;
-            color: var(--navy);
-            margin-bottom: 1rem;
-            border-bottom: 2px solid var(--gold);
-            display: inline-block;
-            padding-bottom: 0.3rem;
-        }
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1rem;
-        }
+        .btn { display: block; text-align: center; padding: 0.7rem 1rem; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+        .btn-amazon { background: var(--navy); color: var(--white); }
+        .btn-amazon:hover { background: var(--navy-light); }
+        .btn-sample { background: transparent; color: var(--navy); border: 1px solid var(--navy); }
+        .btn-disabled { background: #e9ecef; color: #6c757d; border: 1px solid #dee2e6; }
+        .info-section { margin-top: 3.5rem; background: var(--white); padding: 2rem; border-radius: 8px; border: 1px solid var(--border); }
+        .info-section h2 { font-family: Georgia, serif; color: var(--navy); margin-bottom: 1rem; border-bottom: 2px solid var(--gold); display: inline-block; padding-bottom: 0.3rem; }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
         .info-item h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 0.4rem; }
         .info-item p { font-size: 0.92rem; color: var(--text-muted); }
-        footer {
-            background-color: var(--navy);
-            color: #d0d8e2;
-            margin-top: 4rem;
-            padding: 2.5rem 1.2rem;
-            font-size: 0.88rem;
-        }
-        .footer-content {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
+        footer { background: var(--navy); color: #d0d8e2; margin-top: 4rem; padding: 2.5rem 1.2rem; font-size: 0.88rem; }
+        .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
         footer h3 { color: var(--white); font-family: Georgia, serif; margin-bottom: 0.8rem; font-size: 1.1rem; }
         footer a { color: var(--gold); text-decoration: none; }
-        .copyright {
-            max-width: 1100px;
-            margin: 2rem auto 0;
-            padding-top: 1.2rem;
-            border-top: 1px solid rgba(255,255,255,0.15);
-            text-align: center;
-            font-size: 0.82rem;
-            color: #9fb0c4;
-        }
+        .copyright { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.15); text-align: center; font-size: 0.82rem; color: #9fb0c4; }
     </style>
 </head>
 <body>
-
     <header>
-        <div class="lang-bar">
-            <span class="active">DE</span>
-            <span class="coming-soon">EN</span>
-            <span class="coming-soon">ES</span>
-        </div>
+        <div class="lang-bar"><span class="active">DE</span><span class="coming-soon">EN</span><span class="coming-soon">ES</span></div>
         <h1>JVS EDITION</h1>
-        <p class="subtitle">Sorgf&auml;ltig gestaltete R&auml;tselb&uuml;cher, historische Jahreschroniken und ausgew&auml;hlte Literatur.</p>
+        <p class="subtitle">Sorgfältig gestaltete Rätselbücher, historische Jahreschroniken und ausgewählte Literatur.</p>
     </header>
-
     <main>
         <div class="intro-box">
             <h2>Willkommen bei JVS Edition</h2>
-            <p>
-                Hier finden Sie eine &Uuml;bersicht unserer aktuellen und kommenden Buchver&ouml;ffentlichungen.
-                Alle Titel sind direkt &uuml;ber Amazon erh&auml;ltlich. Zu jedem erschienenen Band bieten wir Ihnen hier
-                kostenlose Probeansichten sowie erg&auml;nzende Hintergrundinformationen.
-            </p>
+            <p>Hier finden Sie eine Übersicht unserer aktuellen und kommenden Buchveröffentlichungen. Alle Titel sind direkt über Amazon erhältlich. Zu jedem erschienenen Band bieten wir Ihnen hier kostenlose Probeansichten sowie ergänzende Hintergrundinformationen.</p>
         </div>
-
         <div class="filter-bar">
             <button class="filter-btn active" onclick="filterBooks('alle', this)">Alle Titel</button>
-            <button class="filter-btn" onclick="filterBooks('aktuell', this)">Aktuell verf&uuml;gbar</button>
-            <button class="filter-btn" onclick="filterBooks('raetsel', this)">Wortsuchr&auml;tsel &amp; Wissen</button>
-            <button class="filter-btn" onclick="filterBooks('chronik', this)">Jahrgangsb&uuml;cher</button>
+            <button class="filter-btn" onclick="filterBooks('aktuell', this)">Aktuell verfügbar</button>
+            <button class="filter-btn" onclick="filterBooks('raetsel', this)">Wortsuchrätsel &amp; Wissen</button>
+            <button class="filter-btn" onclick="filterBooks('chronik', this)">Jahrgangsbücher</button>
             <button class="filter-btn" onclick="filterBooks('belletristik', this)">Belletristik</button>
             <button class="filter-btn" onclick="filterBooks('vorschau', this)">In Vorbereitung</button>
         </div>
-
         <div class="book-grid">
-
-            <!-- BUCH 1 -->
             <div class="book-card" data-category="aktuell raetsel">
                 <div class="book-cover-wrapper">
+                    <span class="badge badge-new">Neuerscheinung</span>
+                    <div class="book-cover">Cover-Vorschau<br>(cover1.jpg)</div>
+                </div>
+                <div class="book-content">
+                    <div class="book-category">Wortsuchrätsel &amp; Naturwissenschaften</div>
+                    <h3 class="book-title">Wortsuchrätsel: Erde, Mineralien &amp; Kosmos</h3>
+                    <p class="book-desc">Thematisch kuratierte Suchrätsel rund um Geologie, Fossilien, Astronomie und Erdgeschichte. Ideal zum Entspannen und Auffrischen von Fachbegriffen – inklusive Lösungsteil.</p>
+                    <div class="book-meta"><strong>Format:</strong> Taschenbuch (DIN A4)<br><strong>Sprache:</strong> Deutsch &bull; <strong>Status:</strong> In Kürze auf Amazon</div>
+                    <div class="book-actions">
+                        <a href="#" class="btn btn-amazon" target="_blank" rel="noopener">Bei Amazon ansehen</a>
+                        <a href="#" class="btn btn-sample">Kostenlose Leseprobe (PDF)</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="raetsel vorschau">
+                <div class="book-cover-wrapper">
+                    <span class="badge badge-upcoming">Februar / März</span>
+                    <div class="book-cover">In Vorbereitung<br>(Band 2)</div>
+                </div>
+                <div class="book-content">
+                    <div class="book-category">Wortsuchrätsel &amp; Wissen</div>
+                    <h3 class="book-title">Weiterer Band in gleicher Aufmachung</h3>
+                    <p class="book-desc">Fortsetzung der Reihe mit neuen Themengebieten, übersichtlichen Rätselgittern und ergänzenden Wissenstabellen. Erscheint voraussichtlich im Februar/März.</p>
+                    <div class="book-meta"><strong>Format:</strong> Taschenbuch (DIN A4)<br><strong>Sprache:</strong> Deutsch &bull; <strong>Status:</strong> In Vorbereitung</div>
+                    <div class="book-actions"><span class="btn btn-disabled">Erscheint im Februar / März</span></div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="chronik vorschau">
+                <div class="book-cover-wrapper">
+                    <span class="badge badge-upcoming">Frühjahr</span>
+                    <div class="book-cover">Jahrgangs-Chronik<br>(z. B. 1977)</div>
+                </div>
+                <div class="book-content">
+                    <div class="book-category">Jahrgangsbücher &amp; Zeitgeschichte</div>
+                    <h3 class="book-title">Was geschah eigentlich im Jahr …?</h3>
+                    <p class="book-desc">Ein unterhaltsamer Rückblick auf prägende Ereignisse, Kultur, Musik, Wissenschaft und Alltagsleben eines besonderen Jahrgangs – ideal als Geschenkband.</p>
+                    <div class="book-meta"><strong>Format:</strong> Taschenbuch &amp; Hardcover<br><strong>Sprache:</strong> Deutsch &bull; <strong>Status:</strong> In Planung</div>
+                    <div class="book-actions"><span class="btn btn-disabled">In Vorbereitung</span></div>
+                </div>
+            </div>
+
+            <div class="book-card" data-category="belletristik vorschau">
+                <div class="book-cover-wrapper">
+                    <span class="badge badge-upcoming">Ausblick</span>
+                    <div class="book-cover">Belletristik &amp;<br>Kurzgeschichten</div>
+                </div>
+                <div class="book-content">
+                    <div class="book-category">Belletristik</div>
+                    <h3 class="book-title">Erzählungen &amp; Romane</h3>
+                    <p class="book-desc">Künftige literarische Veröffentlichungen, Kurzgeschichten und Romane – perspektivisch neben Deutsch auch auf Englisch und Spanisch.</p>
+                    <div class="book-meta"><strong>Format:</strong> Taschenbuch &amp; eBook<br><strong>Sprachen:</strong> DE / EN / ES &bull; <strong>Status:</strong> Geplant</div>
+                    <div class="book-actions"><span class="btn btn-disabled">Demnächst mehr Informationen</span></div>
+                </div>
+            </div>
+        </div>
+
+        <section class="info-section">
+            <h2>Über unsere Projekte &amp; Themenwelten</h2>
+            <div class="info-grid">
+                <div class="info-item"><h3>Rätsel mit echtem Mehrwert</h3><p>Unsere Wortsuchrätsel verzichten auf Zufallslisten. Jedes Rätsel widmet sich einem abgeschlossenen Wissensgebiet.</p></div>
+                <div class="info-item"><h3>Zeitgeschichte &amp; Jahrgänge</h3><p>Mit unseren kommenden Jahrgangsbüchern lassen wir einzelne Kalenderjahre fundiert recherchiert wieder lebendig werden.</p></div>
+                <div class="info-item"><h3>Internationale Ausgaben</h3><p>Nach dem Start unseres deutschsprachigen Programms erscheinen ausgewählte Titel schrittweise auch auf Englisch und Spanisch.</p></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>JVS Edition</h3>
+                <p>Unabhängiges Verlagsprogramm für Rätsel, Sachbuch und Literatur. Vertrieb über Amazon KDP.<br>Kontakt: <a href="mailto:jvs.editorial@gmail.com">jvs.editorial@gmail.com</a></p>
+            </div>
+            <div id="impressum">
+                <h3>Impressum</h3>
+                <p>Angaben gemäß § 5 DDG / Anbieterkennzeichnung:<br><strong>JVS Edition</strong> &bull; Inhaber: [Ihr Vor- und Nachname]<br>Valle Verde Mar s/n, 2240000 Limache, Región de Valparaíso, Chile<br>E-Mail: <a href="mailto:jvs.editorial@gmail.com">jvs.editorial@gmail.com</a></p>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2026 JVS Edition &bull; Alle Rechte vorbehalten.</div>
+    </footer>
+
+    <script>
+        function filterBooks(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.book-card').forEach(card => {
+                const cats = card.getAttribute('data-category');
+                card.style.display = (category === 'alle' || cats.includes(category)) ? 'flex' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
